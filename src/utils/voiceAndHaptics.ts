@@ -722,7 +722,7 @@ export function speakArabic(text: string, enabled: boolean, options?: SpeakOptio
       });
 
       if (!res.ok) {
-        if (res.status === 503 || res.status === 429) {
+        if (res.status === 404 || res.status === 503 || res.status === 429) {
           serverTtsCooldownUntil = Date.now() + (res.status === 429 ? 5 * 60_000 : 2 * 60_000);
         }
         throw new Error(`TTS stream HTTP ${res.status}`);
@@ -932,7 +932,7 @@ export function preloadArabicPhrases(
           body: JSON.stringify({ text: phrase, companionId }),
         });
 
-        if (res.status === 429 || res.status === 503) {
+        if (res.status === 404 || res.status === 429 || res.status === 503) {
           prefetchRateLimitedUntil = Date.now() + (res.status === 429 ? 5 * 60_000 : 2 * 60_000);
           serverTtsCooldownUntil = prefetchRateLimitedUntil;
           break;
